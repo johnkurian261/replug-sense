@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.ko
+*.dll
+*.pdb
+*.bin
+*.jsonl
+*.tsv
+*.confirmed
+*.invalid
+.env*
+*.pem
+*.key
+*password*
+live_runs/
+sessions/
+diagnostics/
