@@ -2,6 +2,18 @@
 
 Replug Sense is an offline experiment in detecting movement from a Wi-Fi link. A TP-Link TL-WN725N (Realtek RTL8188EU, USB ID `0bda:8179`) receives frames from a local access point. A patched Linux driver exports per-packet PHY metadata. A Windows dashboard displays the detector state and sounds one alert when it changes from quiet to motion. The person being sensed carries no transmitter.
 
+## Windows Motion Radar
+
+The new Windows dashboard displays real RSSI, raw SNR, motion score, the 1.00 trigger line, packet rate and gaps. Its sweep and pulses visualize RF activity. Position and tracking are outside the scope of this sensor.
+
+![Replug Sense Motion Radar displaying a live V3 motion episode](docs/screenshots/motion-radar.png)
+
+![Live RSSI, SNR and motion score with a visible gap in the plots](docs/screenshots/live-telemetry.png)
+
+Follow the hardware and configuration steps below, then open **Start Motion Radar.cmd**. Select **Start sensing** and complete the two-minute empty-room calibration after the exit countdown. The radar uses a persistent Kali guest stream at 25 probes per second and defaults to the original V3 detector. Its controls include adjustable sound, fullscreen, event history, recording export and USB release. See [the radar guide](radar/README.md) for details.
+
+In one guided hardware check, V3 recorded an onset 1.54 seconds after the entry instruction ended and 1.96 seconds after the exit instruction ended. Another onset occurred during the walking instruction. The participant confirmed following the cues and hearing beeps. Those times measure cue-to-detector delay and include reaction time. V3 remained active during parts of the stationary intervals, so the trial does not establish reliable rearming or repeatable accuracy.
+
 ## What the experiments established
 
 | Measurement | Result |
@@ -23,7 +35,7 @@ The score indicates evidence relative to the threshold. It has no calibrated pro
 
 ## Running the Windows and Linux demonstration
 
-This hardware-specific prototype expects Windows, Python 3.12 with Tk, VirtualBox with USB passthrough and Guest Additions, and the prepared Kali guest named `kali-linux-2026.1-virtualbox-amd64`. The recorded setup used kernel `7.2.15+kali-amd64`, guest interface `wlan0`, and a VirtualBox shared folder for transport. Run only against your own access point with informed participants.
+This hardware-specific prototype expects Windows, Python 3.12 with Tk, VirtualBox with USB passthrough and Guest Additions, and the prepared Kali guest named `kali-linux-2026.1-virtualbox-amd64`. The recorded setup used kernel `7.2.15+kali-amd64`, guest interface `wlan0`, and a VirtualBox shared folder. The radar streams measurements over a persistent guest-control connection and uses the shared folder for clock exchange and shutdown signaling. Run only against your own access point with informed participants.
 
 1. Prepare matching Linux kernel sources and headers. The driver patcher in `linux_v3/apply_phy_patch.py` targets a working copy of the matching rtl8xxxu sources under `~/rtl_build`. Build the custom module for the guest kernel and place it at `linux_v3/rtl8xxxu-7.2.15+kali-amd64.ko` locally. The existing experimental installation can use its already built module. The binary is excluded from Git.
 2. Configure `REPLUG_GUEST_USER`, `REPLUG_GUEST_PASSWORD_FILE`, `REPLUG_WIFI_PROFILE`, `REPLUG_BSSID` and `REPLUG_GATEWAY` in the host environment. The password-file variable points to a private file outside this checkout. The exported launcher expects a guest account already authorized to perform the module, mount and interface operations directly. The guest must have a saved Wi-Fi profile for your AP. The host internal Wi-Fi remains available while the dongle belongs to Kali.

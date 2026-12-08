@@ -15,3 +15,6 @@ __pycache__/
 live_runs/
 sessions/
 diagnostics/
+
+radar/runs/
+v5/runs/
