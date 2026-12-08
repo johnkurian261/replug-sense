@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
 """Apply minimal, bounded read-only debugfs PHY ring-buffer patch to ~/rtl_build."""
 from pathlib import Path
 

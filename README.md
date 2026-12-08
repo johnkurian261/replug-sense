@@ -1,5 +1,7 @@
 # Replug Sense
 
+[![MIT for project application code and docs](https://img.shields.io/badge/MIT-project%20application%20code%20and%20docs-blue)](#license)
+
 Replug Sense is an offline experiment in detecting movement from a Wi-Fi link. A TP-Link TL-WN725N (Realtek RTL8188EU, USB ID `0bda:8179`) receives frames from a local access point. A patched Linux driver exports per-packet PHY metadata. A Windows dashboard displays the detector state and sounds one alert when it changes from quiet to motion. The person being sensed carries no transmitter.
 
 ## Windows Motion Radar
@@ -57,3 +59,13 @@ The export externalizes the original lab configuration. Source compilation and r
 - `mission3/reliability.py` — empty-room reliability analysis. The hour-long run is pending.
 
 Experiments write private packet traces and event timestamps locally. The repository contains source and aggregate findings. For performance claims, keep calibration, development and held-out evaluation sessions distinct and record participant-confirmed action intervals.
+
+## License
+
+The original Replug Sense application, user-space capture and analysis code, launchers, and written documentation identified in the license scope are available under the [MIT License](LICENSE), copyright © 2026 John Kurian.
+
+The [rtl8xxxu patcher](linux_v3/apply_phy_patch.py) is separately licensed under [GPL-2.0-only](LICENSES/GPL-2.0-only.txt). The repository supplies the patcher as source. Build the modified module locally using matching Linux sources and headers. For the full file scope, screenshot exclusions, external dependencies, and driver redistribution requirements, see [Third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Contributing
+
+Create a feature branch and open a pull request against `main`. Include the changes you made, the checks you ran, and the origins and licenses of any external material you added. See the [contribution guide](CONTRIBUTING.md) for review and hardware-data handling.
