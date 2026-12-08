@@ -27,6 +27,10 @@ In one guided hardware check, V3 recorded an onset 1.54 seconds after the entry 
 
 The successful calibration had median RSSI of −57 dBm and median raw SNR of 55. The failed live calibration measured −75 dBm and 34. The follow-up measured −58 dBm and 57. Placement and rate adaptation changed together. These experiments support motion sensing under some conditions and leave reliable entry detection, stationary occupancy and long-term false-alarm performance open.
 
+## Experimental respiration sensing
+
+The first RTL8188EU trial did not demonstrate respiration measurement. The participant-counted average was 24.3 breaths/min and the blind radio peak was 7.05 cycles/min. The radio peak also failed quality checks. [Trial findings and limitations](docs/respiration-feasibility.md)
+
 ## Detector and latency
 
 V3 filters to OFDM/HT frames. It measures RSSI standard deviation, a half-window RSSI median step, and the standard deviation of the receiver’s raw SNR field. Empty-room calibration fits a 99th percentile and a floor for each feature. Scoring uses up to 4.1 seconds of history, at least 3.5 seconds of span and 12 packets. Two scores above 1.0 initiate motion. The detector rearms after its release condition persists for 1.5 seconds. Only detector state transitions generate motion beeps. Spoken cues and calibration tones serve separate purposes.
